@@ -404,3 +404,14 @@ proxies Valkey or Redis: its protocols are SSH, HTTPS, MySQL, PostgreSQL,
 Kubernetes, RDP and VNC, and it keeps its state in SQLite or PostgreSQL. The
 module talks to the NS8 cluster Redis only for its own settings, like every
 NS8 module.
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `warpgate_module_info`,
+`warpgate_module_configured`, `warpgate_containers_running` and
+`warpgate_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.
