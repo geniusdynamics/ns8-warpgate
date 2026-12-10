@@ -19,7 +19,7 @@ reponame="warpgate"
 corepack_version=0.36.0
 # Upstream Warpgate image, see https://github.com/warp-tech/warpgate/releases
 # renovate: datasource=docker depName=ghcr.io/warp-tech/warpgate
-warpgate_image="ghcr.io/warp-tech/warpgate:0.30.4"
+warpgate_image="warp-tech/warpgate:0.32.0"
 
 # Create a new empty container image
 container=$(buildah from scratch)
